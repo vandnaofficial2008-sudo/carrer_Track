@@ -4,9 +4,10 @@ import RegisterPage from './pages/RegisterPage'
 import Login from './pages/Login'
 import Default from './pages/Default'
 import axios from 'axios'
-import UserPage from './pages/userPage'
 import CreateNote from './pages/CreateNote'
 import ShowNote from './pages/ShowNote'
+import Account from './pages/Account'
+import EditNote from './pages/EditNote'
 
 const App = () => {
   const[user, setUser] = useState(null)
@@ -40,11 +41,13 @@ const App = () => {
     <div>
       <Router>
         <Routes>
-          <Route path='/' element={loading ? "Page loading" : user ? <CreateNote user={user} setUser={setUser}/> : <Default/>}/>
+          <Route path='/' element={loading ? "Page loading" : user ? <Account user={user} setUser={setUser}/> : <Default/>}/>
           <Route path='/register' element={<RegisterPage setUser={setUser}/>}/>
-          <Route path='/login' element={loading ? "Page Loading" : user ? <CreateNote user={user} setUser={setUser}/> : <Login setUser={setUser}/>}/>
+          <Route path='/login' element={loading ? "Page Loading" : user ? <Account user={user} setUser={setUser}/> : <Login setUser={setUser}/>}/>
           <Route path='/createNote' element={loading ? "Page Loading" : user ? <CreateNote user={user} setUser={setUser}/> : <Default/>}/>
           <Route path='/see-notes' element={loading ? "Page Loading" : user ? <ShowNote user={user} setUser={setUser}/> : <Default/>}/>
+          <Route path='/my-account' element={loading ? "Page Loading" : user ? <Account user={user} setUser={setUser}/> : <Default/>}/>
+          <Route path='/edit' element={loading ? "Page Loading" : user ? <EditNote user={user} setUser={setUser}/> : <Default/>}/>
         </Routes>
       </Router>
     </div>

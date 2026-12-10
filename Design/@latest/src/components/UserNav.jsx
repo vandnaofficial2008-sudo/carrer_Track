@@ -46,6 +46,10 @@ const UserNav = ({user, setUser}) => {
                     {
                         navigate("/createNote")
                     }
+                    if(e.target.value=="user_data")
+                    {
+                        navigate("/my-account")
+                    }
                 }}
             >
                 <option value="" disabled>Account</option>

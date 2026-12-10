@@ -1163,3 +1163,97 @@
   gap : 40px;
   margin: 30px;
 }
+
+.create_more{
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-left : 90px;
+    margin-top : 50px;
+    background: #8b7ac8;
+    color: white;
+    font-size: 32px;
+    font-weight: 300;
+
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(139, 122, 200, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+.create_more:hover {
+    background: #7461b5;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 16px rgba(72, 35, 205, 0.4);
+}
+
+```css
+.account-page {
+    min-height: 100vh;
+    padding: 45px;
+    background: #f7f5fc;
+    font-family: 'Inter', sans-serif;
+}
+
+/* User information */
+.user_info {
+  display : flex;
+  direction: column;
+  gap:100px;
+    background: white;
+    padding: 35px;
+    margin: 45px auto;
+    max-width: 850px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(112, 91, 160, 0.08);
+    border: 1px solid #eee9f8;
+}
+.user-avatar-2 {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #eee6fa;
+    color: #7055a5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-top : 20px;
+    margin-left : 25px;
+}
+
+.name_email{
+  height : 120px;
+  width : 100px;
+}
+
+.user_info p:first-child {
+    font-size: 25px;
+    font-weight: 700;
+    color: #342b4d;
+    margin-bottom: 10px;
+}
+
+.user_info p:last-child {
+    font-size: 15px;
+    color: #89829b;
+}
+
+/* Companies section */
+.company_section{
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #eee9f8;
+    box-shadow: 0 5px 25px rgba(112, 91, 160, 0.06);
+    color: #51476b;
+    font-size: 16px;
+}
+

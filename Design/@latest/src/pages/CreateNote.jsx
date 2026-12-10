@@ -6,10 +6,10 @@ const CreateNote = ({user, setUser}) => {
     const[noteData, setNoteData] = useState({
         company : "",
         jobRole : "",
-        jobType : "",
+        jobType : "remote",
         location : "",
         link : "",
-        status : "",
+        status : "Saved",
         appliedOn : "",
         interviewOn : "",
         notes : ""
@@ -29,6 +29,17 @@ const CreateNote = ({user, setUser}) => {
         try{
             const resp = await axios.post('http://localhost:3000/api/note/create', noteData, {withCredentials : true})
             setRespMsg(resp.data.message)
+            setNoteData({
+                company : "",
+                jobRole : "",
+                jobType : "remote",
+                location : "",
+                link : "",
+                status : "Saved",
+                appliedOn : "",
+                interviewOn : "",
+                notes : ""
+            })
         }
         catch(err)
         {

@@ -1,12 +1,37 @@
 import React from 'react'
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
-const Note = ({note}) => {
+const Note = ({note, setData, data}) => {
+    const navigate = useNavigate()
+    async function handleDelete(id)
+        {
+            try{
+                await axios.delete("http://localhost:3000/api/note/delete",{data : {id} ,withCredentials : true})
+                await setData(data.filter((d)=>{(d?._id!=id)}))
+            }
+            catch(err)
+            {
+                if(err.response)
+                {
+                    console.log("error")
+                    console.log(err.response.data.message)
+                }
+                else
+                {
+                    console.log(err)
+                    console.log("Error occured...")
+                }
+            }
+        }
   return (
     <div className='note-container'>
       <div className='show-notes'>
         <div className='company-header'>
             <h2>{note.company}</h2>
             <p>{note.status}</p>
+            <button onClick={()=>handleDelete(note._id)}>Delete</button>
+            <button onClick={()=>navigate("/edit", {state : {note : note}})}>Edit</button>
         </div>
         <div className='extra-info'>
             <p>Job role : {note.jobRole}</p>
