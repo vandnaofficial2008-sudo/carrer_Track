@@ -7,7 +7,7 @@ const Note = ({note, setData, data}) => {
     async function handleDelete(id)
         {
             try{
-                await axios.delete("http://localhost:3000/api/note/delete",{data : {id} ,withCredentials : true})
+                await axios.delete(`${import.meta.env.VITE_API_URL}/api/note/delete`,{data : {id} ,withCredentials : true})
                 await setData(data.filter((d)=>{(d?._id!=id)}))
             }
             catch(err)

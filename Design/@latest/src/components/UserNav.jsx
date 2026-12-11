@@ -6,7 +6,7 @@ const UserNav = ({user, setUser}) => {
     const navigate = useNavigate()
     async function handleLogOut(){
         try{
-            await axios.delete("http://localhost:3000/api/auth/logOut", {withCredentials : true});
+            await axios.delete(`${import.meta.env.VITE_API_URL}/api/auth/logOut`, {withCredentials : true});
             setUser(null);
         }
         catch(err)
