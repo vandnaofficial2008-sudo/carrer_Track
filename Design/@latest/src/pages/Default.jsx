@@ -5,10 +5,10 @@ const LandingPage = () => {
 
       {/* NAVBAR */}
       <nav className="landing-navbar">
-        <a href="/" className="landing-logo">
+        <Link to="/" className="landing-logo">
           <span className="logo-icon">✦</span>
           CareerTrack
-        </a>
+        </Link>
 
         <div className="landing-nav-links">
           <Link to="/login">Login</Link>
