@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 const LandingPage = () => {
   return (
     <div className="landing-page">
@@ -10,10 +11,10 @@ const LandingPage = () => {
         </a>
 
         <div className="landing-nav-links">
-          <a href="/login">Login</a>
-          <a href="/register" className="nav-cta">
+          <Link to="/login">Login</Link>
+          <Link to="/register" className="nav-cta">
             Get Started
-          </a>
+          </Link>
         </div>
       </nav>
 
@@ -36,9 +37,9 @@ const LandingPage = () => {
           </p>
 
           <div className="hero-buttons">
-            <a href="/register" className="primary-btn">
+            <Link to="/register" className="primary-btn">
               Get Started <span>→</span>
-            </a>
+            </Link>
 
             <a href="#features" className="secondary-btn">
               Explore Features
@@ -197,17 +198,17 @@ const LandingPage = () => {
           </p>
         </div>
 
-        <a href="/register" className="cta-button">
+        <Link to="/register" className="cta-button">
           Start Your Journey →
-        </a>
+        </Link>
       </section>
 
       {/* FOOTER */}
       <footer className="landing-footer">
-        <a href="/" className="landing-logo">
+        <Link to="/" className="landing-logo">
           <span className="logo-icon">✦</span>
           CareerTrack
-        </a>
+        </Link>
 
         <p>Organize your opportunities. Own your journey.</p>
 
