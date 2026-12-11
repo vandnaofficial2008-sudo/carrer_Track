@@ -22,7 +22,7 @@ const Login = ({setUser}) => {
         e.preventDefault()
         setIsLoading(true)
         try{
-            const resp = await axios.post("http://localhost:3000/api/auth/login" , formData , {withCredentials : true})
+            const resp = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login` , formData , {withCredentials : true})
             setRespMsg(resp.data.message)
             setUser(resp.data.user)
         }

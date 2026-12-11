@@ -27,7 +27,7 @@ const CreateNote = ({user, setUser}) => {
         e.preventDefault();
         setIsLoading(true)
         try{
-            const resp = await axios.post('http://localhost:3000/api/note/create', noteData, {withCredentials : true})
+            const resp = await axios.post(`${import.meta.env.VITE_API_URL}/api/note/create`, noteData, {withCredentials : true})
             setRespMsg(resp.data.message)
             setNoteData({
                 company : "",
@@ -98,7 +98,7 @@ return (
                 </div>
             </div>
 
-            <textarea rows="10" name='notes'>Something you wanna remember...</textarea>
+            <textarea rows="10" name='notes' value={noteData.notes} onChange={handleChange} placeholder={"Something you wanna remember..."}></textarea>
 
             <button type="submit" disabled={isLoading}>
                 {isLoading ? "Creating..." : "Create Note"}

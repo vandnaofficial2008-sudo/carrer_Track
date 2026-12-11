@@ -7,6 +7,7 @@ const EditNote = ({user, setUser}) => {
     const location = useLocation();
     const note = location.state?.note;
     const[isLoading , setIsLoading] = useState(false);
+    const[respMsg, setRespMsg] = useState("");
     const[noteData, setNoteData] = useState({
         jobType : note?.jobType,
         location : note?.location,
@@ -15,15 +16,16 @@ const EditNote = ({user, setUser}) => {
     })
     function handleChange(e){
         const{name, value} = e.target
+        setRespMsg("")
         setNoteData((prev)=>({...prev, [name]:value}))
     }
-    async function handleSubmit(){
+    async function handleSubmit(e){
+        e.preventDefault()
         setIsLoading(true)
         try{
             e.preventDefault()
-            const resp = await axios.patch("http://localhost:3000/api/note/edit", {...noteData, id : note._id, withCredentials:true})
-            console.log(resp)
-            console.log(note)
+            const resp = await axios.patch(`${import.meta.env.VITE_API_URL}/api/note/edit`, {...noteData, id : note._id}, {withCredentials:true})
+            setRespMsg(resp.data.message)
         }
         catch(err)
         {
@@ -45,9 +47,9 @@ const EditNote = ({user, setUser}) => {
         <UserNav user={user} setUser={setUser}/>
         <div className="create-note-card">
             <form className="create-note-form" onSubmit={handleSubmit}>
-                <input type="text" name="company" value={note?.company} placeholder="e.g Google" disabled/>
+                <input type="text" name="company" value={note?.company} disabled/>
 
-                <input type="text" name="jobRole" value={note?.jobRole} placeholder="e.g SDE-1" disabled/>
+                <input type="text" name="jobRole" value={note?.jobRole} disabled/>
 
                 <select name="jobType" value={noteData.jobType} onChange={handleChange}>
                     <option value="remote">Remote</option>
@@ -78,11 +80,12 @@ const EditNote = ({user, setUser}) => {
                 </div>
             </div>
 
-            <textarea rows="10" name='notes'>Something you wanna remember...</textarea>
+            <textarea rows="10" name='notes' value={noteData.notes} onChange={handleChange}></textarea>
 
             <button type="submit" disabled={isLoading}>
                 {isLoading ? "Editing..." : "Edit Note"}
             </button>
+            <p>{respMsg}</p>
         </form>
         </div>
     </div>

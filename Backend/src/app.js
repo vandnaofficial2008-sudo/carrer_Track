@@ -2,16 +2,20 @@ require('dotenv').config()
 const express = require("express")
 const cookieParser = require("cookie-parser")
 const cors = require("cors");
+const path = require("path");
 
 const register = require("./routes/register.route.js")
 const login = require("./routes/login.routes.js")
 const notes = require("./routes/note.routes.js")
 const getUser = require("./routes/getUser.routes.js")
 
+const publicDir = path.join(__dirname, 'public')
+
 const app = express()
 
 app.use(express.json())
 app.use(cookieParser())
+
 app.use(cors({
     origin : "http://localhost:5173",
     credentials : true
@@ -21,5 +25,11 @@ app.use("/api/auth" , register)
 app.use("/api/auth" , login)
 app.use("/api/note" , notes)
 app.use("/api/auth" , getUser)
+
+app.use(express.static(publicDir))
+
+app.get("/{*splat}", (_req, res)=>{
+    res.sendFile(path.join(publicDir, 'index.html'))
+})
 
 module.exports = app;

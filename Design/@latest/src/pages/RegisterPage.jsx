@@ -23,7 +23,7 @@ const RegisterPage = ({setUser}) => {
     setIsLoading(true)
     try
     {
-      const resp = await axios.post("http://localhost:3000/api/auth/register" , formData , {withCredentials : true})
+      const resp = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/register` , formData , {withCredentials : true})
       setRespMsg(resp.data.message)
       setUser(resp.data.user_data)
     }

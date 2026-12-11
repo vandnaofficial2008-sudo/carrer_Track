@@ -1069,13 +1069,25 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.note_edit_delete{
+  display : flex;
+  width : 300px;
+  height : 32px;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .company-header h2 {
     color: #302544;
     font-size: 22px;
     margin: 0;
+    flex: 1 1 130px;
+    min-width: 0;
 }
 
 .company-header p {
@@ -1191,7 +1203,6 @@
     box-shadow: 0 7px 16px rgba(72, 35, 205, 0.4);
 }
 
-```css
 .account-page {
     min-height: 100vh;
     padding: 45px;
@@ -1257,3 +1268,42 @@
     font-size: 16px;
 }
 
+.edit_button,
+.delete_button {
+    height: clamp(28px, 4vw, 36px);
+    width: clamp(65px, 10vw, 90px);
+    border-radius: 50px;
+    font-size: clamp(12px, 1.5vw, 14px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+/* Edit button */
+.edit_button {
+    background: #eee9fa;
+    color: #7058ae;
+    border: 1px solid #ded4f5;
+}
+
+.edit_button:hover {
+    background: #7058ae;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(112, 88, 174, 0.2);
+}
+
+/* Delete button */
+.delete_button {
+    background: #fff0f0;
+    color: #d45b68;
+    border: 1px solid #f5d5d8;
+}
+
+.delete_button:hover {
+    background: #d45b68;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 91, 104, 0.2);
+}

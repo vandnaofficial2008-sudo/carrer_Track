@@ -7,7 +7,7 @@ const Account = ({user, setUser}) => {
     useEffect(()=>{
         async function getNotes(){
             try{
-                const notes = await axios.get("http://localhost:3000/api/note/fetch", {withCredentials : true})
+                const notes = await axios.get(`${import.meta.env.VITE_API_URL}/api/note/fetch`, {withCredentials : true})
                 await setNotes_found(notes.data.notes)
             }
             catch(err)
@@ -39,7 +39,7 @@ const Account = ({user, setUser}) => {
             </div>
         </div>
         <div className='company_section'>
-            <p>Companies you applied for :) {notes_found.length==0 ? 0 : notes_found.map((n)=>(<p key={n._id}>{n.company}</p>))}</p>
+            <p>Companies you applied for :) {notes_found?.length==0 ? 0 : notes_found?.map((n)=>(<p key={n._id}>{n.company}</p>))}</p>
         </div>
     </div>
   )

@@ -29,9 +29,11 @@ const Note = ({note, setData, data}) => {
       <div className='show-notes'>
         <div className='company-header'>
             <h2>{note.company}</h2>
-            <p>{note.status}</p>
-            <button onClick={()=>handleDelete(note._id)}>Delete</button>
-            <button onClick={()=>navigate("/edit", {state : {note : note}})}>Edit</button>
+            <div className='note_edit_delete'>
+                <p>{note.status}</p>
+                <button className='delete_button' onClick={()=>handleDelete(note._id)}>Delete</button>
+                <button className='edit_button' onClick={()=>navigate("/edit", {state : {note : note}})}>Edit</button>
+            </div>
         </div>
         <div className='extra-info'>
             <p>Job role : {note.jobRole}</p>

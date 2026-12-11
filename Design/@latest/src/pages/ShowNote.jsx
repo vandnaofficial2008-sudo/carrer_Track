@@ -9,8 +9,10 @@ const ShowNote = ({user, setUser}) => {
     const[data, setData] = useState([])
     useEffect(()=>{
         async function getNotes(){
-            const resp = await axios.get("http://localhost:3000/api/note/fetch" , {withCredentials : true})
+            const resp = await axios.get(`${import.meta.env.VITE_API_URL}/api/note/fetch` , {withCredentials : true})
             setData(resp.data?.notes)
+            console.log("API RESPONSE:", resp.data);
+            console.log("NOTES:", data);
         }
         getNotes()
     })
