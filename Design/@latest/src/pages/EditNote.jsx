@@ -2,7 +2,6 @@ import axios from 'axios';
 import React, { useState } from 'react'
 import { useLocation } from "react-router-dom";
 import UserNav from '../components/UserNav';
-import Link from 'react-router-dom'
 
 const EditNote = ({user, setUser}) => {
     const location = useLocation();
