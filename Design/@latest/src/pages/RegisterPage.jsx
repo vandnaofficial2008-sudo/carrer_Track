@@ -52,7 +52,7 @@ const RegisterPage = ({setUser}) => {
         <input name='password' value={formData.password} type='password' minLength={6} placeholder="password" required onChange={handleChange}/>
         <button type='submit' disabled={isLoading}>{isLoading ? "Registering" : "Create Account"}</button>
         <p className="register-message">{respMsg}</p>
-        <p className="register-subtitle">Already have an account? <a href='/login'> Log in</a></p>
+        <p className="register-subtitle">Already have an account? <Link to='/login'> Log in</Link></p>
       </form>
     </div>
   )

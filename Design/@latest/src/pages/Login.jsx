@@ -53,7 +53,7 @@ const Login = ({setUser}) => {
         <input type="password" name="password" value={formData.password} onChange={handleChange} placeholder="Your password"/>
         <button type="submit" disabled={isLoading}>{isLoading ? "Logging in..." : "Login"}</button>
         <p className="login-message">{respMsg}</p>
-        <p className="register-here">Not registered?<a href='/register'>Register here</a></p>
+        <p className="register-here">Not registered?<Link to='/register'>Register here</Link></p>
       </form>
     </div>
   )
