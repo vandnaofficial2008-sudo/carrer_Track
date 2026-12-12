@@ -2,6 +2,7 @@ require('dotenv').config()
 const express = require("express")
 const cookieParser = require("cookie-parser")
 const cors = require("cors");
+const connectDB = require('./db/db.js')
 
 const register = require("./routes/register.route.js")
 const login = require("./routes/login.routes.js")
@@ -20,6 +21,16 @@ app.use(cors({
     ],
     credentials : true
 }))
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        res.status(500).json({ message: "Database connection failed" });
+        throw err;
+    }
+});
 
 app.use("/api/auth" , register)
 app.use("/api/auth" , login)
