@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./Backend
+    ports:
+      - 3000:3000
+    environment:
+      MONGO_URI: mongodb://admin:qwerty@mongo:27017/
+      JWT_TOKEN: local_dev_secret_123
+
+  frontend:
+    build: ./Design/@latest
+    ports:
+      - 5173:5173
+    environment:
+      VITE_API_URL: http://localhost:3000
+
+  mongo:
+    image: mongo
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: qwerty
+
+  mongo-express:
+    image: mongo-express
+    ports:
+      - 8081:8081
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: qwerty
+      ME_CONFIG_MONGODB_URL: mongodb://admin:qwerty@mongo:27017/

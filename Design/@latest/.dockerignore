@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.*
+dist
+build
+.DS_Store
+
+.git
+.gitignore
+kanban.yaml
+*.yaml
+README.md
